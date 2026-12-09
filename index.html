@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Montford Early Access</title>
+<title>Montford V8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500&display=swap" rel="stylesheet">
@@ -784,16 +784,14 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
 #build .b .tring em{display:none}
 #build .tch{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;font-family:Orbitron,sans-serif;font-weight:800;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a8863a}
 #build .tch:before,#build .tch:after{content:"";width:26px;height:1px;background:#a8863a;opacity:.7}
-#ph1{transition:transform 2.1s cubic-bezier(.45,.05,.25,1);will-change:transform}
+#ph1{transition:transform 1.4s cubic-bezier(.45,.05,.25,1);will-change:transform}
 .pin{transition:opacity .7s}
-.pin.on{transition:opacity 1s .9s}
+.pin.on{transition:opacity .7s .55s}
 .sbx{transition:opacity .8s!important}
-.sxt .co,.co{transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)!important}
-.stx>div{transition:opacity .7s .3s,transform .9s .3s cubic-bezier(.2,.9,.3,1)!important}
-.stx>div:not(.on){transition:opacity .6s,transform .6s!important}
-.sbw .bt{transition:opacity .7s,transform 1s cubic-bezier(.2,.9,.3,1)!important}
-
-.xh{display:none!important}.brand{pointer-events:none}
+.sxt .co,.co{transition:opacity .55s,transform .6s cubic-bezier(.2,.8,.2,1)!important}
+.stx>div{transition:opacity .5s .2s,transform .6s .2s cubic-bezier(.2,.9,.3,1)!important}
+.stx>div:not(.on){transition:opacity .4s,transform .4s!important}
+.sbw .bt{transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1)!important}
 </style>
 </head>
 <body>
@@ -1259,7 +1257,7 @@ function hwPins(sc){var h=document.getElementById('hwk');if(!h||!h.offsetHeight)
  var tg=(k===0&&pp<.04)?a:b;place(E('ph1'),tg[0],tg[1],tg[2]);
  for(var j=0;j<N;j++)E('pn'+j).classList.toggle('on',j===k&&pp>.04);
  var sb=E('sbx');if(sb.dataset.k!==String(k)){var first=sb.dataset.k===undefined;sb.dataset.k=k;var C=[['The hand plane','Every blade starts rough. Curl by curl, it is planed down by hand.'],['The blade','Shaped by eye and by feel. No two come out exactly the same.'],['The cane','Five layered cane strips, bound together into one strong handle.'],['The handle','Fitted to the blade, finished by hand, and made for you.']][k];
-  var set=function(){E('sbt').textContent=C[0];E('sbp').textContent=C[1];sb.classList.remove('sw')};if(first)set();else{sb.classList.add('sw');setTimeout(set,500)}}}
+  var set=function(){E('sbt').textContent=C[0];E('sbp').textContent=C[1];sb.classList.remove('sw')};if(first)set();else{sb.classList.add('sw');setTimeout(set,350)}}}
 function sixPins(sc){var sx=document.getElementById('sxp');if(!sx||!sx.offsetHeight)return;var p=RM?.99:pinP(sx,sc.clientHeight,sc);
  if(!sx._c){sx._c=[].slice.call(sx.querySelectorAll('.co')).sort(function(a,b){return a.querySelector('b').textContent-b.querySelector('b').textContent})}
  var k=Math.min(5,Math.floor(clamp(p)*6));sx._c.forEach(function(c,i){c.classList.toggle('on',i===k);c.classList.toggle('seen',i<k)})}
@@ -1279,7 +1277,7 @@ function hintPins(sc){var vh=sc.clientHeight;['hwk','sxp','spin'].forEach(functi
  var touching=false,anim=null,last=sc.scrollTop,sy=0,sx=0,ly=0,lx=0,wl=false;
  function geo(c){var el=document.getElementById(c[0]);if(!el||!el.offsetHeight)return null;var S=sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top,R=el.offsetHeight-sc.clientHeight;return{S:S,E:S+R,ys:c[1].map(function(p){return S+p*R})}}
  function stopAnim(){if(anim){cancelAnimationFrame(anim.id);anim=null;sc.style.scrollBehavior=''}}
- function go(y){stopAnim();var y0=sc.scrollTop,d=y-y0;if(Math.abs(d)<2)return;var dur=Math.max(1500,Math.min(2300,Math.abs(d)*1.7)),t=performance.now();sc.style.scrollBehavior='auto';anim={id:0};
+ function go(y){stopAnim();var y0=sc.scrollTop,d=y-y0;if(Math.abs(d)<2)return;var dur=Math.max(950,Math.min(1450,Math.abs(d)*1.05)),t=performance.now();sc.style.scrollBehavior='auto';anim={id:0};
   (function f(n){var k=Math.min(1,(n-t)/dur),e=.5-.5*Math.cos(Math.PI*k);sc.scrollTop=y0+d*e;if(k<1)anim.id=requestAnimationFrame(f);else{sc.style.scrollBehavior='';anim=null;last=sc.scrollTop}})(t)}
  function nextStop(y,dir){for(var i=0;i<CFG.length;i++){var g=geo(CFG[i]);if(!g||y<g.S-2||y>g.E+2)continue;var r=null;if(dir>0){for(var j=0;j<g.ys.length;j++)if(g.ys[j]>y+8){r=g.ys[j];break}}else{for(var j=g.ys.length-1;j>=0;j--)if(g.ys[j]<y-8){r=g.ys[j];break}}return r}return null}
  var inR=false;function curR(){var y=sc.scrollTop;for(var i=0;i<CFG.length;i++){var g=geo(CFG[i]);if(g&&y>=g.S-2&&y<=g.E+2)return g}return null}
@@ -1389,13 +1387,13 @@ function shareFile(cb){var cfg=snap(),key=JSON.stringify(cfg);if(SF&&SFk===key){
   x.fillStyle='#26331c';x.textAlign='center';x.font='800 40px Orbitron,sans-serif';x.fillText('MONTFORD',540,1214);x.fillStyle='#a8863a';x.font='italic 38px "Cormorant Garamond",serif';x.fillText('Built to be yours.',540,1272);
   cv.toBlob(function(b){if(!b){cb&&cb(null);return}SF=new File([b],'my-montford-bat.png',{type:'image/png'});SFk=key;cb&&cb(SF)},'image/png')}catch(e){cb&&cb(null)}}
 info.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#wa');if(!a)return;e.preventDefault();var u=a.href,msg=decodeURIComponent(u.split('?text=')[1]||'');
- function go(f){if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:msg}).catch(function(e){if(e&&e.name!=='AbortError')window.open(u,'_blank')})}else{if(f){var l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;document.body.appendChild(l);l.click();l.remove()}(window.open(u,'_blank')||(location.href=u))}}
+ function go(f){if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:msg}).catch(function(){})}else{if(f){var l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;document.body.appendChild(l);l.click();l.remove()}window.open(u,'_blank')}}
  if(SF&&SFk===JSON.stringify(snap()))go(SF);else shareFile(go)},true);
 var WA='923707190038';
-function waLink(){var r=['Hi Montford, I want to order this bat (early access):','','Wood: '+O('wood',S.wood).n,'Guarantee: '+O('wood',S.wood).gu,'Handle: '+O('handle',S.handle).n,'Holes: '+O('holes',S.holes).n,'Livery: '+(O('livery',S.livery).f||O('livery',S.livery).n)];if(S.livery<NF)r.push('Name on bat: '+(txt(S)||'Montford'));r.push('Grip: '+O('grip',S.grip).n,'Protection sheet: '+(S.sheet===0?'Yes (free gift)':'No'),'','Total: '+money(total()));return 'https://wa.me/'+WA+'?text='+encodeURIComponent(r.join(String.fromCharCode(10)))}
+function waLink(){var r=['Hi Montford, I want to order this bat:','','Wood: '+O('wood',S.wood).n,'Guarantee: '+O('wood',S.wood).gu,'Handle: '+O('handle',S.handle).n,'Holes: '+O('holes',S.holes).n,'Livery: '+(O('livery',S.livery).f||O('livery',S.livery).n)];if(S.livery<NF)r.push('Name on bat: '+(txt(S)||'Montford'));r.push('Grip: '+O('grip',S.grip).n,'Protection sheet: '+(S.sheet===0?'Yes (free gift)':'No'),'','Total: '+money(total()));return 'https://wa.me/'+WA+'?text='+encodeURIComponent(r.join(String.fromCharCode(10)))}
 
 function route(){
- var h=(location.hash||'#home').replace('#',''),isBuild=true;
+ var h=(location.hash||'#home').replace('#',''),isBuild=h==='build';
  clearInterval(htimer);BL.on=false;
  document.getElementById('home').classList.toggle('on',!isBuild);
  document.getElementById('build').classList.toggle('on',isBuild);
