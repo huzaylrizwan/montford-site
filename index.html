@@ -952,7 +952,7 @@ function pre(src){var im=new Image();IMGP.push(new Promise(function(ok){im.onloa
 GODIMG=GODSRC.map(pre);LOGOIMG=pre(LOGOSRC);
 var TL={};function tinted(col){if(TL[col])return TL[col];var c=document.createElement('canvas');c.width=LOGOIMG.naturalWidth||369;c.height=LOGOIMG.naturalHeight||252;var x=c.getContext('2d');x.drawImage(LOGOIMG,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);return TL[col]=c}
 var FADES=[
- {stops:[[0,'#050302'],[.2,'#1c0e07'],[.55,'#7a3f18'],[1,'#d98a45']],rail:'#e8a878',rails:0,logo:'#e9b184',grain:1},
+ {stops:[[0,'#050302'],[.2,'#1c0e07'],[.55,'#7a3f18'],[1,'#d98a45']],rail:'#e8a878',rails:1,rfade:1,logo:'#e9b184',grain:1},
  {stops:[[0,'#06050a'],[.3,'#14122f'],[1,'#2b2a78']],rail:'#ffffff',rails:2,logo:'#ffffff'},
  {stops:[[0,'#050a08'],[.3,'#08150f'],[1,'#14996e']],rail:'#bfe8d6',rails:1,logo:'#ffffff'}];
 var GODS=[{col:'#9db7d6'},{col:'#6f9c87'}];
@@ -964,12 +964,13 @@ function vtext(x,t,cx,cy,rot,fs,fam,wt,col,sp,max){
  for(i=0;i<t.length;i++){x.fillText(t[i],p,0);p+=x.measureText(t[i]).width+sp}
  x.restore();return w}
 function drawLogo(x,cx,cy,w,col){if(!LOGOIMG||!LOGOIMG.naturalWidth)return;var h=w*LOGOIMG.naturalHeight/LOGOIMG.naturalWidth;x.drawImage(tinted(col),cx-w/2,cy-h/2,w,h)}
+function railGrad(x,H,col){var g=x.createLinearGradient(0,0,0,H),c=parseInt(col.substr(1,2),16)+','+parseInt(col.substr(3,2),16)+','+parseInt(col.substr(5,2),16);g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(.22,'rgba('+c+',0)');g.addColorStop(.7,'rgba('+c+',.9)');g.addColorStop(1,'rgba('+c+',.9)');return g}
 function drawFade(x,W,H,f,text){
  var g=x.createLinearGradient(0,0,0,H),i;f.stops.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,W,H);
  if(f.grain){var s=11;for(i=0;i<60;i++){s=(s*73+19)%251;var gx=(i+.5)*W/60,a=(s%5)*.025+.07;x.strokeStyle=i%2?'rgba(255,215,160,'+a+')':'rgba(25,8,2,'+(a+.05)+')';x.lineWidth=.8+(s%3)*.7;x.beginPath();x.moveTo(gx,H*.24);for(var y=H*.24;y<=H;y+=50)x.lineTo(gx+Math.sin(y/110+i)*4+(s%4)*.5,y);x.stroke()}}
- x.fillStyle=f.rail;
- if(f.rails===2){x.fillRect(W*.075-W*.011,H*.01,W*.022,H*.98);x.fillRect(W*.925-W*.011,H*.01,W*.022,H*.98);x.fillRect(W*.012-W*.004,H*.01,W*.008,H*.98);x.fillRect(W*.988-W*.004,H*.01,W*.008,H*.98)}
- else if(f.rails===1){x.fillRect(W*.09-W*.006,H*.01,W*.012,H*.98);x.fillRect(W*.91-W*.006,H*.01,W*.012,H*.98)}
+ x.fillStyle=f.rfade?railGrad(x,H,f.rail):f.rail;
+ if(f.rails===2){x.fillRect(W*.075-W*.012,H*.01,W*.024,H*.98);x.fillRect(W*.925-W*.012,H*.01,W*.024,H*.98);x.fillRect(W*.012-W*.0075,H*.01,W*.015,H*.98);x.fillRect(W*.988-W*.0075,H*.01,W*.015,H*.98)}
+ else if(f.rails===1){x.fillRect(W*.09-W*.01,H*.01,W*.02,H*.98);x.fillRect(W*.91-W*.01,H*.01,W*.02,H*.98)}
  drawLogo(x,W/2,H*.12,W*.7,f.logo);
  var fs=W*.52,sp=fs*.03;
  if(text)vtext(x,text,W/2,H*.57,Math.PI/2,fs,MF,800,'#ffffff',sp,H*.66);
@@ -1010,9 +1011,9 @@ function frontCanvas(i){
  var c=document.createElement('canvas');c.width=512;c.height=1024;var x=c.getContext('2d'),W=300,H=468;x.scale(512/W,1024/H);
  x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(W,H-70);x.lineTo(W/2,H);x.lineTo(0,H-70);x.closePath();x.clip();
  var col,j;
- if(i>=NF){var f=GODS[i-NF];col='#b58a58';x.fillStyle='#f5f1e7';x.fillRect(0,0,W,H);var pp=.074*W;x.fillStyle=f.col;for(var k=W*.03;k<W*.97-pp*.3;k+=pp)x.fillRect(k,0,pp*.5,H);x.fillStyle='#f5f1e7';x.fillRect(W*.2,H*.08,W*.6,H*.44);x.fillStyle='#8c6b49';x.fillRect(W*.045,0,2,H);x.fillRect(W*.955-2,0,2,H);drawLogo(x,W/2,H*.3,W*.5,col)}
+ if(i>=NF){var f=GODS[i-NF];col='#b58a58';x.fillStyle='#f5f1e7';x.fillRect(0,0,W,H);var pp=.074*W;x.fillStyle=f.col;for(var k=W/2-pp*.25-pp*Math.ceil(W/2/pp);k<W;k+=pp)x.fillRect(k,0,pp*.5,H);x.fillStyle='#f5f1e7';x.fillRect(W*.2,H*.08,W*.6,H*.44);x.fillStyle='#8c6b49';x.fillRect(W*.045,0,2,H);x.fillRect(W*.955-2,0,2,H);drawLogo(x,W/2,H*.3,W*.5,col)}
  else{var fd=FADES[i],g=x.createLinearGradient(0,0,0,H);fd.stops.forEach(function(st){if(st[0]<=.7)g.addColorStop(st[0]/.7,st[1])});x.fillStyle=g;x.fillRect(0,0,W,H);col=fd.rail;
-  x.fillStyle=fd.rail;x.fillRect(W*.09-1.5,0,3,H);x.fillRect(W*.91-1.5,0,3,H);drawLogo(x,W/2,H*.3,W*.62,fd.logo)}
+  x.fillStyle=fd.rfade?railGrad(x,H,fd.rail):fd.rail;x.fillRect(W*.09-3,0,6,H);x.fillRect(W*.91-3,0,6,H);drawLogo(x,W/2,H*.3,W*.62,fd.logo)}
  x.strokeStyle=col;x.globalAlpha=.55;x.lineWidth=3;for(j=1;j<=3;j++){x.beginPath();x.moveTo(0,H-70-j*28);x.lineTo(W/2,H-j*28);x.lineTo(W,H-70-j*28);x.stroke()}
  return c}
 var FT={};function frontTex(i){if(!FT[i]){var t=new THREE.CanvasTexture(frontCanvas(i));t.anisotropy=8;FT[i]=t}return FT[i]}
