@@ -831,6 +831,15 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
 .sxt .sh,.sst .sh{background:rgba(255,250,236,.92)}
 .btn.order.wa,.order.wa{background:linear-gradient(135deg,#4a6337,#2b3a22)!important;box-shadow:0 14px 30px rgba(38,51,28,.35)!important;border-color:rgba(255,255,255,.25)!important}
 .order.wa .ar svg{stroke:#2b3a22}
+.igs{position:fixed;inset:0;z-index:60;background:rgba(20,28,14,.45);display:none;align-items:flex-end;justify-content:center}
+.igs.on{display:flex}
+.igc{width:100%;max-width:480px;background:rgba(246,240,227,.97);border-radius:30px 30px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;box-shadow:0 -18px 50px rgba(0,0,0,.25)}
+.igc h3{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;color:var(--ink)}
+.igc ol{text-align:left;margin:0 0 18px;padding-left:22px;font-size:15px;line-height:1.5;color:var(--ink)}
+.igc li{margin:6px 0}
+.igb{display:block;width:100%;padding:16px;border-radius:999px;border:0;background:linear-gradient(135deg,#4a6337,#2b3a22);color:#f6f0e3;font:600 13px/1 inherit;letter-spacing:.18em;text-transform:uppercase;margin-top:10px;cursor:pointer;font-family:inherit}
+.igb.ig2{background:rgba(57,76,45,.1);color:var(--g);border:1px solid rgba(57,76,45,.35)}
+.igx{background:none;border:0;margin-top:12px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer}
 </style>
 </head>
 <body>
@@ -910,11 +919,16 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
       <a class="btn gl" href="#build" id="create2">Create your bat <span class="ar"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
     </section>
     <div class="links" id="links"></div>
-    <div class="fine">Montford &middot; Luxury handcrafted tape ball cricket bats<br>Made in Pakistan &middot; &copy; 2026</div>
+    <div class="fine">Montford &middot; Luxury handcrafted tape ball cricket bats<br>Made in Pakistan &middot; &copy; 2026<br><a href="/about/" style="text-decoration:underline">Our story</a> &middot; <a href="/blog/" style="text-decoration:underline">Blog</a></div>
   </div>
 </div>
 
 <div class="view" id="build">
+<div class="igs" id="igs"><div class="igc"><h3>Almost done</h3>
+<ol><li><b>Order details copied</b></li><li>Open our chat, tap the message box, hold, tap <b>Paste</b> and send</li><li>Then send your bat picture too</li></ol>
+<a class="igb" id="igo" href="https://ig.me/m/montfordcricket.pk">1. Open Instagram chat</a>
+<button class="igb ig2" id="igp" type="button">2. Share bat picture</button>
+<button class="igx" id="igx" type="button">Close</button></div></div>
   <header><a class="brand" href="#home">Mont Ford</a></header>
   <a class="xh" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
   <div class="stage" id="stage">
@@ -1341,7 +1355,7 @@ function infoHTML(){
  if(k==='review'){
   var r=[['Wood',O('wood',S.wood).n],['Guarantee',O('wood',S.wood).gu],['Handle',O('handle',S.handle).n],['Holes',O('holes',S.holes).n],['Livery',O('livery',S.livery).n],['Grip',O('grip',S.grip).n],['Sheet',S.sheet===0?'Free gift':'No']];
   if(S.livery<NF)r.splice(4,0,['Name',txt(S)||'Montford']);
-  return '<h1 style="font-size:32px;margin:4px 0 2px">Your bat</h1><div class="sum">'+r.map(function(x){return '<div><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><a class="btn order wa" id="wa" href="https://ig.me/m/montfordcricket.pk"><svg class="wi" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span class="wt"><b>Order on Instagram</b><small>'+money(total())+'</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="wnote">We copy your order details. Paste them in our chat.</p><p class="wnote"><a href="#" id="sv" style="text-decoration:underline">Save your bat picture</a></p>'}
+  return '<h1 style="font-size:32px;margin:4px 0 2px">Your bat</h1><div class="sum">'+r.map(function(x){return '<div><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><a class="btn order wa" id="wa" href="https://ig.me/m/montfordcricket.pk"><svg class="wi" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span class="wt"><b>Order on Instagram</b><small>'+money(total())+'</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="wnote">Your order is copied for you to paste in our chat.</p><p class="wnote"><a href="#" id="sv" style="text-decoration:underline">Save your bat picture</a></p>'}
  if(k==='name')return chs(k)+'<div class="kick">'+(S.step+1)+' / '+N+'</div><h1>Your name</h1><p class="desc">Printed down the blade.</p><div class="seg" id="seg"><button data-m="0" class="'+(S.nameMode?'':'on')+'"><b>Montford</b><small>Our name on the blade</small></button><button data-m="1" class="'+(S.nameMode?'on':'')+'"><b>My name</b><small>Yours, down the blade</small><i class="nb">+ Rs 200</i></button></div><label class="nl" for="nm"'+(S.nameMode?'':' style="display:none"')+'>Type your name <i>max 12</i></label><input class="nm" id="nm" maxlength="12" placeholder="YOUR NAME" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(S.name||'')+'"'+(S.nameMode?'':' hidden style="display:none"')+'>';
  var o=O(k,S[k]);
  return chs(k)+'<div class="kick">'+(S.step+1)+' / '+N+' &nbsp;·&nbsp; '+d.t+'</div><h1>'+o.n+'</h1><p class="desc">'+(o.d.indexOf('. ')>0?'<b>'+o.d.replace('. ','.</b> '):'<b>'+o.d+'</b>')+'</p>'+('<div class="pr">'+(k==='wood'?'<div class="tg">'+o.tag+'</div><div class="gu">'+o.gu+'</div>':'')+'<div class="price">'+(k==='sheet'?'FREE':money(total()))+'</div></div>')}
@@ -1390,13 +1404,22 @@ function shareFile(cb){var cfg=snap(),key=JSON.stringify(cfg);if(SF&&SFk===key){
  if(!HAS3D||!SR||!window.File){cb&&cb(null);return}
  try{applyBat(SB,cfg);SB.root.rotation.z=0;SB.grp.rotation.y=Math.PI;var w=560,h=1400;SR.setSize(w,h,false);SC.aspect=w/h;fitCam(SC,w/h,7.0);SC.updateProjectionMatrix();SR.render(SS,SC);
   var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#f6f0e3');g.addColorStop(1,'#e9e1cc');x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  var bh=1060,bw=bh*w/h;x.drawImage(SR.domElement,(1080-bw)/2,50,bw,bh);
-  x.fillStyle='#26331c';x.textAlign='center';x.font='800 40px Orbitron,sans-serif';x.fillText('MONTFORD',540,1214);x.fillStyle='#a8863a';x.font='italic 38px "Cormorant Garamond",serif';x.fillText('Built to be yours.',540,1272);
+  var bh=1090,bw=bh*w/h;x.drawImage(SR.domElement,40,40,bw,bh);
+  var rows=orderRows(),X=500,Y=150;x.textAlign='left';x.fillStyle='#a8863a';x.font='800 26px Orbitron,sans-serif';x.fillText('MY ORDER',X,Y-10);
+  rows.forEach(function(r,i){var y=Y+60+i*92;x.fillStyle='#8a8f74';x.font='600 22px Helvetica,Arial,sans-serif';x.fillText(r[0].toUpperCase(),X,y);x.fillStyle='#26331c';x.font='500 40px "Cormorant Garamond",Georgia,serif';x.fillText(r[1],X,y+40);x.fillStyle='rgba(38,51,28,.15)';x.fillRect(X,y+58,500,2)});
+  x.fillStyle='#26331c';x.font='800 38px Orbitron,sans-serif';x.fillText('MONTFORD',X,1236);x.fillStyle='#a8863a';x.font='italic 36px "Cormorant Garamond",serif';x.fillText('Built to be yours.',X,1290);
   cv.toBlob(function(b){if(!b){cb&&cb(null);return}SF=new File([b],'my-montford-bat.png',{type:'image/png'});SFk=key;cb&&cb(SF)},'image/png')}catch(e){cb&&cb(null)}}
 function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){})}else{throw 0}}catch(x){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(y){}}}
-info.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#sv');if(t){e.preventDefault();shareFile(function(f){if(f){var l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;document.body.appendChild(l);l.click();l.remove()}});return}
- var a=e.target.closest&&e.target.closest('#wa');if(!a)return;e.preventDefault();copyText(igMsg());var w=window.open('https://ig.me/m/montfordcricket.pk','_blank');if(!w)location.href='https://ig.me/m/montfordcricket.pk';var b=a.querySelector('b');if(b)b.textContent='Copied. Paste in chat'},true);
+function saveF(f){var l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;document.body.appendChild(l);l.click();l.remove()}
+function sharePic(){shareFile(function(f){if(!f)return;if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else saveF(f)})}
+function openIG(){copyText(igMsg());var w=window.open('https://ig.me/m/montfordcricket.pk','_blank');if(!w)location.href='https://ig.me/m/montfordcricket.pk'}
+info.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#sv');if(t){e.preventDefault();sharePic();return}
+ var a=e.target.closest&&e.target.closest('#wa');if(!a)return;e.preventDefault();copyText(igMsg());shareFile();document.getElementById('igs').classList.add('on')},true);
+document.getElementById('igo').onclick=function(e){e.preventDefault();openIG()};
+document.getElementById('igp').onclick=sharePic;
+document.getElementById('igx').onclick=function(){document.getElementById('igs').classList.remove('on')};
 var WA='';
+function orderRows(){var r=[['Wood',O('wood',S.wood).n],['Guarantee',O('wood',S.wood).gu],['Handle',O('handle',S.handle).n],['Holes',O('holes',S.holes).n],['Livery',O('livery',S.livery).f||O('livery',S.livery).n]];if(S.livery<NF)r.push(['Name on bat',txt(S)||'Montford']);r.push(['Grip',O('grip',S.grip).n],['Sheet',S.sheet===0?'Free gift':'No'],['Total',money(total())]);return r}
 function igMsg(){var r=['Hi Montford, I want to order this bat:','','Wood: '+O('wood',S.wood).n,'Guarantee: '+O('wood',S.wood).gu,'Handle: '+O('handle',S.handle).n,'Holes: '+O('holes',S.holes).n,'Livery: '+(O('livery',S.livery).f||O('livery',S.livery).n)];if(S.livery<NF)r.push('Name on bat: '+(txt(S)||'Montford'));r.push('Grip: '+O('grip',S.grip).n,'Protection sheet: '+(S.sheet===0?'Yes (free gift)':'No'),'','Total: '+money(total()));return r.join(String.fromCharCode(10))}
 
 function route(){
