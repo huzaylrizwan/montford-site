@@ -924,11 +924,7 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
 </div>
 
 <div class="view" id="build">
-<div class="igs" id="igs"><div class="igc"><h3>Almost done</h3>
-<ol><li><b>Order details copied</b></li><li>Open our chat, tap the message box, hold, tap <b>Paste</b> and send</li><li>Then send your bat picture too</li></ol>
-<a class="igb" id="igo" href="https://ig.me/m/montfordcricket.pk">1. Open Instagram chat</a>
-<button class="igb ig2" id="igp" type="button">2. Share bat picture</button>
-<button class="igx" id="igx" type="button">Close</button></div></div>
+
   <header><a class="brand" href="#home">Mont Ford</a></header>
   <a class="xh" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
   <div class="stage" id="stage">
@@ -1344,10 +1340,10 @@ function addRing(k){rmRing();var t=null;if(k==='name')t=document.querySelector('
 var RVT=null;
 function unreveal(){stage.classList.remove('reveal');if(RVT){clearTimeout(RVT);RVT=null}if(L&&L.on){L.auto=true;liveResize()}}
 function revealBat(){
- if(!HAS3D||RM){return}
+ if(!HAS3D||RM){shareFile();return}
  stage.classList.add('reveal');var tx=stage.querySelector('.rvt');if(!tx){tx=document.createElement('div');tx.className='rvt';tx.innerHTML='<small>Your bat is ready</small>';stage.appendChild(tx)}
  setTimeout(function(){if(!L||!L.on)return;liveResize();L.auto=false;L.tgt=null;L.vel=0;L.yaw=Math.PI;L.spin={t:0,d:2.3,from:Math.PI,to:Math.PI*3,sw:true,cfg:null}},80);
- if(RVT)clearTimeout(RVT);RVT=setTimeout(function(){RVT=null;stage.classList.remove('reveal');if(L&&L.on){L.auto=true;liveResize()}},3300)}
+ if(RVT)clearTimeout(RVT);RVT=setTimeout(function(){RVT=null;stage.classList.remove('reveal');if(L&&L.on){L.auto=true;liveResize()}setTimeout(function(){shareFile()},250)},3300)}
 var CHS={wood:'Choose your wood',handle:'Choose your handle',holes:'With or without holes',livery:'Choose your livery',name:'Whose name on the blade',grip:'Choose your grip',sheet:'Add the free sheet'};
 function chs(k){return '';var _x='<div class="chs"><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 013.2 0v5.2l4.3.9a2 2 0 011.5 2.3l-.8 4.4A3 3 0 0114.2 20H11a3 3 0 01-2.4-1.2L5.5 14.600a1.500 1.500 0 012.300-1.900L9 14"/></svg><span>'+(CHS[k]||'')+'</span><i>Tap one</i></div>'}
 function infoHTML(){
@@ -1355,7 +1351,7 @@ function infoHTML(){
  if(k==='review'){
   var r=[['Wood',O('wood',S.wood).n],['Guarantee',O('wood',S.wood).gu],['Handle',O('handle',S.handle).n],['Holes',O('holes',S.holes).n],['Livery',O('livery',S.livery).n],['Grip',O('grip',S.grip).n],['Sheet',S.sheet===0?'Free gift':'No']];
   if(S.livery<NF)r.splice(4,0,['Name',txt(S)||'Montford']);
-  return '<h1 style="font-size:32px;margin:4px 0 2px">Your bat</h1><div class="sum">'+r.map(function(x){return '<div><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><a class="btn order wa" id="wa" href="https://ig.me/m/montfordcricket.pk"><svg class="wi" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span class="wt"><b>Order on Instagram</b><small>'+money(total())+'</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="wnote">Your order is copied for you to paste in our chat.</p><p class="wnote"><a href="#" id="sv" style="text-decoration:underline">Save your bat picture</a></p>'}
+  return '<h1 style="font-size:32px;margin:4px 0 2px">Your bat</h1><div class="sum">'+r.map(function(x){return '<div><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><a class="btn order wa" id="wa" href="https://ig.me/m/montfordcricket.pk"><svg class="wi" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span class="wt"><b>Send order on Instagram</b><small>'+money(total())+'</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="wnote">Sends one picture with your bat and every detail</p>'}
  if(k==='name')return chs(k)+'<div class="kick">'+(S.step+1)+' / '+N+'</div><h1>Your name</h1><p class="desc">Printed down the blade.</p><div class="seg" id="seg"><button data-m="0" class="'+(S.nameMode?'':'on')+'"><b>Montford</b><small>Our name on the blade</small></button><button data-m="1" class="'+(S.nameMode?'on':'')+'"><b>My name</b><small>Yours, down the blade</small><i class="nb">+ Rs 200</i></button></div><label class="nl" for="nm"'+(S.nameMode?'':' style="display:none"')+'>Type your name <i>max 12</i></label><input class="nm" id="nm" maxlength="12" placeholder="YOUR NAME" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(S.name||'')+'"'+(S.nameMode?'':' hidden style="display:none"')+'>';
  var o=O(k,S[k]);
  return chs(k)+'<div class="kick">'+(S.step+1)+' / '+N+' &nbsp;·&nbsp; '+d.t+'</div><h1>'+o.n+'</h1><p class="desc">'+(o.d.indexOf('. ')>0?'<b>'+o.d.replace('. ','.</b> '):'<b>'+o.d+'</b>')+'</p>'+('<div class="pr">'+(k==='wood'?'<div class="tg">'+o.tag+'</div><div class="gu">'+o.gu+'</div>':'')+'<div class="price">'+(k==='sheet'?'FREE':money(total()))+'</div></div>')}
@@ -1411,13 +1407,8 @@ function shareFile(cb){var cfg=snap(),key=JSON.stringify(cfg);if(SF&&SFk===key){
   cv.toBlob(function(b){if(!b){cb&&cb(null);return}SF=new File([b],'my-montford-bat.png',{type:'image/png'});SFk=key;cb&&cb(SF)},'image/png')}catch(e){cb&&cb(null)}}
 function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){})}else{throw 0}}catch(x){try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}catch(y){}}}
 function saveF(f){var l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;document.body.appendChild(l);l.click();l.remove()}
-function sharePic(){shareFile(function(f){if(!f)return;if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else saveF(f)})}
-function openIG(){copyText(igMsg());var w=window.open('https://ig.me/m/montfordcricket.pk','_blank');if(!w)location.href='https://ig.me/m/montfordcricket.pk'}
-info.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#sv');if(t){e.preventDefault();sharePic();return}
- var a=e.target.closest&&e.target.closest('#wa');if(!a)return;e.preventDefault();copyText(igMsg());shareFile();document.getElementById('igs').classList.add('on')},true);
-document.getElementById('igo').onclick=function(e){e.preventDefault();openIG()};
-document.getElementById('igp').onclick=sharePic;
-document.getElementById('igx').onclick=function(){document.getElementById('igs').classList.remove('on')};
+function sendCard(f){if(!f)return;if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}else{saveF(f);window.open('https://ig.me/m/montfordcricket.pk','_blank')}}
+info.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#wa');if(!a)return;e.preventDefault();if(SF&&SFk===JSON.stringify(snap()))sendCard(SF);else shareFile(sendCard)},true);
 var WA='';
 function orderRows(){var r=[['Wood',O('wood',S.wood).n],['Guarantee',O('wood',S.wood).gu],['Handle',O('handle',S.handle).n],['Holes',O('holes',S.holes).n],['Livery',O('livery',S.livery).f||O('livery',S.livery).n]];if(S.livery<NF)r.push(['Name on bat',txt(S)||'Montford']);r.push(['Grip',O('grip',S.grip).n],['Sheet',S.sheet===0?'Free gift':'No'],['Total',money(total())]);return r}
 function igMsg(){var r=['Hi Montford, I want to order this bat:','','Wood: '+O('wood',S.wood).n,'Guarantee: '+O('wood',S.wood).gu,'Handle: '+O('handle',S.handle).n,'Holes: '+O('holes',S.holes).n,'Livery: '+(O('livery',S.livery).f||O('livery',S.livery).n)];if(S.livery<NF)r.push('Name on bat: '+(txt(S)||'Montford'));r.push('Grip: '+O('grip',S.grip).n,'Protection sheet: '+(S.sheet===0?'Yes (free gift)':'No'),'','Total: '+money(total()));return r.join(String.fromCharCode(10))}
