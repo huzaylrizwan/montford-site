@@ -841,6 +841,7 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
 .igb.ig2{background:rgba(57,76,45,.1);color:var(--g);border:1px solid rgba(57,76,45,.35)}
 .igx{background:none;border:0;margin-top:12px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer}
 </style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1880687929939162');fbq('track','PageView');function mt(){try{fbq.apply(null,arguments)}catch(e){}}</script>
 </head>
 <body>
 
@@ -1349,6 +1350,7 @@ function chs(k){return '';var _x='<div class="chs"><svg viewBox="0 0 24 24"><pat
 function infoHTML(){
  var k=cur(),N=seq().length-1,d=DEF[k];
  if(k==='review'){
+  if(!window._rv){window._rv=1;mt('trackCustom','DesignedBat',{value:total(),currency:'PKR'})}
   var r=[['Wood',O('wood',S.wood).n],['Guarantee',O('wood',S.wood).gu],['Handle',O('handle',S.handle).n],['Holes',O('holes',S.holes).n],['Livery',O('livery',S.livery).n],['Grip',O('grip',S.grip).n],['Sheet',S.sheet===0?'Free gift':'No']];
   if(S.livery<NF)r.splice(4,0,['Name',txt(S)||'Montford']);
   return '<h1 style="font-size:32px;margin:4px 0 2px">Your bat</h1><div class="sum">'+r.map(function(x){return '<div><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')+'</div><a class="btn order wa" id="wa" href="'+waLink()+'"><svg class="wi" viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 19z"/></svg><span class="wt"><b>Send order on WhatsApp</b><small>'+money(total())+'</small></span><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="wnote">Opens WhatsApp with your order ready to send</p>'}
@@ -1417,7 +1419,7 @@ function route(){
  document.getElementById('home').classList.toggle('on',!isBuild);
  document.getElementById('build').classList.toggle('on',isBuild);
  Q.length=0;
- if(isBuild){liveDetach();renderBuild()}
+ if(isBuild){mt('track','ViewContent',{content_name:'Bat builder'});liveDetach();renderBuild()}
  else{liveDetach();var sc=document.getElementById('scroll');sc.scrollTop=0;[].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.remove('in')});if(io)io.disconnect();reveal();initHome()}}
 window.addEventListener('hashchange',route);
 
@@ -1426,6 +1428,7 @@ var fontsReady=Promise.race([
  Promise.all(IMGP).then(function(){return (document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 40px Orbitron','MF'),document.fonts.load('600 40px "Cormorant Garamond"','GP')]):Promise.resolve()}),
  new Promise(function(r){setTimeout(r,2500)})]).catch(function(){});
 fontsReady.then(function(){route()});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#wa'))mt('track','Lead',{value:total(),currency:'PKR'})},true);
 </script>
 </body>
 </html>
