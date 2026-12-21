@@ -842,9 +842,10 @@ footer{padding:26px 24px 44px;text-align:center;font-size:10px;letter-spacing:.3
 .igx{background:none;border:0;margin-top:12px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1880687929939162');fbq('track','PageView');function mt(){try{fbq.apply(null,arguments)}catch(e){}}</script>
-</head>
+<style>#fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:16px 28px;border-radius:60px;background:linear-gradient(180deg,#3f5a33,#2c4222);color:#f6efe0;font:700 16px/1 Montserrat,Arial,sans-serif;letter-spacing:.4px;text-decoration:none;box-shadow:0 10px 28px rgba(30,40,20,.38),0 0 0 1px rgba(201,168,102,.55) inset;white-space:nowrap}#fab svg{width:18px;height:18px;fill:none;stroke:#e3c78a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}</style></head>
 <body>
 
+<a id="fab" href="#build">Design your bat <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <div class="view on" id="home">
   <p class="sro">Montford is a luxury cricket bat brand from Pakistan, making handcrafted, made-to-order tape ball cricket bats.</p>
   <header><a class="brand" href="#home">Mont Ford</a></header>
@@ -1418,6 +1419,7 @@ function route(){
  clearInterval(htimer);BL.on=false;
  document.getElementById('home').classList.toggle('on',!isBuild);
  document.getElementById('build').classList.toggle('on',isBuild);
+ var fb=document.getElementById('fab');if(fb)fb.style.display=isBuild?'none':'';
  Q.length=0;
  if(isBuild){mt('track','ViewContent',{content_name:'Bat builder'});liveDetach();renderBuild()}
  else{liveDetach();var sc=document.getElementById('scroll');sc.scrollTop=0;[].forEach.call(document.querySelectorAll('.rv'),function(e){e.classList.remove('in')});if(io)io.disconnect();reveal();initHome()}}
@@ -1429,6 +1431,7 @@ var fontsReady=Promise.race([
  new Promise(function(r){setTimeout(r,2500)})]).catch(function(){});
 fontsReady.then(function(){route()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#wa'))mt('track','Lead',{value:total(),currency:'PKR'})},true);
+(function(){var f=document.getElementById('fab'),c=document.getElementById('create'),c2=document.getElementById('create2');if(!f||!c||!window.IntersectionObserver)return;var v={};var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id]=e.isIntersecting});f.style.opacity=(v.create||v.create2)?'0':'1';f.style.pointerEvents=(v.create||v.create2)?'none':'auto'},{threshold:.2});io.observe(c);if(c2)io.observe(c2);f.style.transition='opacity .25s'})();
 </script>
 </body>
 </html>
